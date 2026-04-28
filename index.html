@@ -3,364 +3,732 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amber Folio Dark Photography Portfolio by TemplateMo</title>
-    <link rel="stylesheet" href="templatemo-amber-folio.css">
-<!--
+    <title>Modern Login Forms Showcase</title>
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
 
-TemplateMo 615 Amber Folio
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
 
-https://templatemo.com/tm-615-amber-folio
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
--->
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .category {
+            margin-bottom: 3rem;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .category-description {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .forms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-card {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-preview {
+            margin: -2rem -2rem 1.5rem -2rem;
+            height: 200px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .form-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .form-card:hover .form-preview img {
+            transform: scale(1.05);
+        }
+        
+        .form-preview-placeholder {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .form-preview-placeholder svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 0.5rem;
+            opacity: 0.3;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), #06b6d4);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .form-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .form-card:hover::before {
+            opacity: 1;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .form-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-features li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5855eb;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: #f1f5f9;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            z-index: 10;
+        }
+
+        .status-ready {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-coming-soon {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .coming-soon {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .forms-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div class="loading-screen" id="loadingScreen">
-        <div class="loader"></div>
+    <div class="container">
+        <header class="header">
+            <h1>Modern Login Forms</h1>
+            <p>A curated collection of 20+ beautiful, responsive login forms featuring 2025 design trends. Built with pure HTML, CSS, and JavaScript. Copy, customize, and use in your projects.</p>
+        </header>
+
+        <section class="category">
+            <h2 class="category-title">🎨 Modern & Stylish</h2>
+            <p class="category-description">Forms featuring the latest design trends with smooth animations and modern aesthetics.</p>
+            
+            <div class="forms-grid">
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/glassmorphism.png" alt="Glassmorphism form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Glassmorphism</h3>
+                    <p class="form-description">Frosted glass effect with backdrop blur and gradient backgrounds. Perfect for modern web applications.</p>
+                    <ul class="form-features">
+                        <li>Glassmorphism design trend</li>
+                        <li>Backdrop blur effects</li>
+                        <li>Floating label animations</li>
+                        <li>Social login integration</li>
+                        <li>Real-time validation</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/glassmorphism/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/glassmorphism/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/neon.png" alt="Neon Minimalist form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Neon Minimalist</h3>
+                    <p class="form-description">Dark theme with neon green accents and animated background effects. Ideal for tech-focused brands.</p>
+                    <ul class="form-features">
+                        <li>Dark theme with neon accents</li>
+                        <li>Animated background orbs</li>
+                        <li>Parallax mouse effects</li>
+                        <li>Glowing interactions</li>
+                        <li>Minimalist design</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/neon/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/neon/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/gradient-wave.png" alt="Gradient Wave form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Gradient Wave</h3>
+                    <p class="form-description">Dynamic gradient animations with wave effects and fluid motion. Modern and eye-catching design.</p>
+                    <ul class="form-features">
+                        <li>Animated gradient backgrounds</li>
+                        <li>Wave motion effects</li>
+                        <li>Fluid transitions</li>
+                        <li>Vibrant color schemes</li>
+                        <li>Dynamic animations</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/gradient-wave/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/gradient-wave/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/neumorphism.png" alt="Neumorphism form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Neumorphism</h3>
+                    <p class="form-description">Soft, tactile design with subtle shadows and highlights. Creates a three-dimensional appearance.</p>
+                    <ul class="form-features">
+                        <li>Neumorphic design elements</li>
+                        <li>Soft shadow effects</li>
+                        <li>Tactile interactions</li>
+                        <li>3D appearance</li>
+                        <li>Subtle depth effects</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/neumorphism/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/neumorphism/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="category">
+            <h2 class="category-title">💼 Corporate & Clean</h2>
+            <p class="category-description">Professional forms suitable for business applications and corporate websites.</p>
+            
+            <div class="forms-grid">
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/corporate.png" alt="Corporate Professional form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Corporate Professional</h3>
+                    <p class="form-description">Enterprise-grade form with SSO integration and enhanced security features.</p>
+                    <ul class="form-features">
+                        <li>SSO integration (Azure AD, Okta)</li>
+                        <li>Business email validation</li>
+                        <li>Corporate branding space</li>
+                        <li>Enhanced security features</li>
+                        <li>Professional styling</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/corporate/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/corporate/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/material.png" alt="Material Design form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Material Design</h3>
+                    <p class="form-description">Google's Material Design principles with elevation, motion, and ripple effects.</p>
+                    <ul class="form-features">
+                        <li>Material Design guidelines</li>
+                        <li>Elevation & shadows</li>
+                        <li>Ripple effects</li>
+                        <li>Material color system</li>
+                        <li>Smooth transitions</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/material/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/material/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="category">
+            <h2 class="category-title">🎯 Minimal & Simple</h2>
+            <p class="category-description">Clean, focused forms that prioritize usability and simplicity.</p>
+            
+            <div class="forms-grid">
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/basic.png" alt="Basic Form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Basic Form</h3>
+                    <p class="form-description">Simple, functional login form without fancy effects. Perfect starting point for customization.</p>
+                    <ul class="form-features">
+                        <li>Clean & simple design</li>
+                        <li>Lightweight code</li>
+                        <li>Easy to customize</li>
+                        <li>Cross-browser compatible</li>
+                        <li>Accessibility focused</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/basic/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="#" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/minimal.png" alt="Minimal Clean form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Minimal Clean</h3>
+                    <p class="form-description">Ultra-clean minimal design using system fonts and focused on pure functionality.</p>
+                    <ul class="form-features">
+                        <li>System font integration</li>
+                        <li>Lightweight CSS footprint</li>
+                        <li>Accessibility optimized</li>
+                        <li>Enterprise-ready</li>
+                        <li>Fast performance</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/minimal/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/minimal/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="category">
+            <h2 class="category-title">🚀 2025 Design Trends</h2>
+            <p class="category-description">Cutting-edge forms showcasing the latest design trends and emerging aesthetics of 2025.</p>
+            
+            <div class="forms-grid">
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/ai-assistant.png" alt="AI Assistant form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">AI Assistant</h3>
+                    <p class="form-description">Neural network-inspired design with AI-enhanced interactions and smart field indicators.</p>
+                    <ul class="form-features">
+                        <li>Neural network background patterns</li>
+                        <li>AI-enhanced field interactions</li>
+                        <li>Smart validation indicators</li>
+                        <li>Dark mode with blue accents</li>
+                        <li>Rotating AI logo animation</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/ai-assistant/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/ai-assistant/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/eco-wellness.png" alt="Eco Wellness form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Eco Wellness</h3>
+                    <p class="form-description">Sustainable design with organic shapes, mindful interactions, and nature-inspired aesthetics.</p>
+                    <ul class="form-features">
+                        <li>Biophilic design elements</li>
+                        <li>Floating leaves animations</li>
+                        <li>Earth-tone color palette</li>
+                        <li>Breathing zen logo effects</li>
+                        <li>Organic field indicators</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/eco-wellness/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/eco-wellness/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/neon-cyber.png" alt="Neon Cyber form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Neon Cyber</h3>
+                    <p class="form-description">Cyberpunk gaming aesthetic with terminal interface, matrix effects, and neon colors.</p>
+                    <ul class="form-features">
+                        <li>Terminal interface design</li>
+                        <li>Matrix grid background</li>
+                        <li>Neon green & pink accents</li>
+                        <li>Glitch text animations</li>
+                        <li>Scanning field effects</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/neon-cyber/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/neon-cyber/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/soft-minimalism.png" alt="Soft Minimalism form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Soft Minimalism</h3>
+                    <p class="form-description">Warm minimalism with organic shapes, gentle interactions, and comforting earth tones.</p>
+                    <ul class="form-features">
+                        <li>Floating organic blob backgrounds</li>
+                        <li>Warm earth-tone palette</li>
+                        <li>Gentle breathing animations</li>
+                        <li>Soft field accent lines</li>
+                        <li>Human-centered UX design</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/soft-minimalism/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/soft-minimalism/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/retro-future.png" alt="Retro Future form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Retro Future</h3>
+                    <p class="form-description">Y2K revival with chrome effects, holographic elements, and nostalgic cyber aesthetics.</p>
+                    <ul class="form-features">
+                        <li>Chrome metallic surfaces</li>
+                        <li>Rainbow gradient borders</li>
+                        <li>Matrix dot grid background</li>
+                        <li>Holographic loading states</li>
+                        <li>Portal success animations</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/retro-future/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/retro-future/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="category">
+            <h2 class="category-title">💼 Simple & Elegant</h2>
+            <p class="category-description">Clean, professional forms inspired by leading tech platforms and modern design principles.</p>
+            
+            <div class="forms-grid">
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/minimal-music.png" alt="Minimal Music form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Minimal Music</h3>
+                    <p class="form-description">Spotify-inspired clean design with minimal code and maximum visual impact.</p>
+                    <ul class="form-features">
+                        <li>Spotify-inspired aesthetics</li>
+                        <li>Green accent theming</li>
+                        <li>Floating label animations</li>
+                        <li>Minimal code complexity</li>
+                        <li>Music platform ready</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/minimal-music/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/minimal-music/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/travel-booking.png" alt="Travel Booking form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Travel Booking</h3>
+                    <p class="form-description">Snaptrip-inspired design with floating labels and professional blue theming.</p>
+                    <ul class="form-features">
+                        <li>Travel booking aesthetics</li>
+                        <li>Professional blue theme</li>
+                        <li>Floating field labels</li>
+                        <li>Simple & beautiful design</li>
+                        <li>Travel platform ready</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/travel-booking/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/travel-booking/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/clean-banking.png" alt="Clean Banking form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Clean Banking</h3>
+                    <p class="form-description">Fintech-inspired professional design with security indicators and indigo theming.</p>
+                    <ul class="form-features">
+                        <li>Fintech security aesthetics</li>
+                        <li>Professional indigo theme</li>
+                        <li>Security badge indicators</li>
+                        <li>Banking-grade styling</li>
+                        <li>Financial platform ready</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/clean-banking/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/clean-banking/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/modern-saas.png" alt="Modern SaaS form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Modern SaaS</h3>
+                    <p class="form-description">Stripe-inspired minimal design with floating labels and purple accent colors.</p>
+                    <ul class="form-features">
+                        <li>Stripe-inspired aesthetics</li>
+                        <li>Purple accent theming</li>
+                        <li>Border hover animations</li>
+                        <li>SaaS platform styling</li>
+                        <li>Payment-ready design</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/modern-saas/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/modern-saas/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/elegant-portfolio.png" alt="Elegant Portfolio form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Elegant Portfolio</h3>
+                    <p class="form-description">Dribbble-inspired creative design with gradient animations and glass morphism effects.</p>
+                    <ul class="form-features">
+                        <li>Creative portfolio aesthetics</li>
+                        <li>Gradient animation effects</li>
+                        <li>Glass morphism elements</li>
+                        <li>Designer-focused styling</li>
+                        <li>Portfolio platform ready</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/elegant-portfolio/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/elegant-portfolio/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="category">
+            <h2 class="category-title">🎨 Creative & Artistic</h2>
+            <p class="category-description">Unique, interactive forms designed for creative professionals and artistic platforms.</p>
+            
+            <div class="forms-grid">
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/creative.png" alt="Creative Portal form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Creative Portal</h3>
+                    <p class="form-description">Artistic form with floating shapes, interactive animations, and celebration effects.</p>
+                    <ul class="form-features">
+                        <li>Interactive floating shapes</li>
+                        <li>Mouse tracking effects</li>
+                        <li>Creative copy and messaging</li>
+                        <li>Particle celebration effects</li>
+                        <li>Behance & Dribbble integration</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/creative/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/creative/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <div class="form-preview">
+                        <img src="assets/screenshots/brutalist.png" alt="Brutalist form preview" loading="lazy">
+                    </div>
+                    <span class="status-badge status-ready">Ready</span>
+                    <h3 class="form-title">Brutalist</h3>
+                    <p class="form-description">Modern simplicity with clean white background, minimal animations, and refined aesthetics.</p>
+                    <ul class="form-features">
+                        <li>Modern minimalist design</li>
+                        <li>Clean white background</li>
+                        <li>Simple black borders</li>
+                        <li>Subtle hover effects</li>
+                        <li>Refined simplicity</li>
+                    </ul>
+                    <div class="form-actions">
+                        <a href="forms/brutalist/index.html" class="btn btn-primary">View Demo</a>
+                        <a href="forms/brutalist/README.md" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Built with ❤️ using pure HTML, CSS, and JavaScript. No frameworks required.</p>
+            <p>Each form is designed to be copy-paste ready and easily customizable.</p>
+            <p>Created by <a href="https://github.com/puikinsh/" style="color: var(--primary-color); text-decoration: none;">Aigars Silkalns</a> for <a href="https://colorlib.com" style="color: var(--primary-color); text-decoration: none;">Colorlib</a></p>
+        </footer>
     </div>
-
-    <!-- Header Navigation -->
-    <header id="header">
-        <nav>
-            <a href="#home" class="logo">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 20C16.4 20 20 16.4 20 12C20 7.6 16.4 4 12 4C7.6 4 4 7.6 4 12C4 16.4 7.6 20 12 20M12 2C18.5 2 22 6.5 22 12C22 17.5 17.5 22 12 22C6.5 22 2 17.5 2 12C2 6.5 6.5 2 12 2M14.3 16.2L12 10L9.7 16.2L7 11.3L11.3 7L16.2 9.7L14.3 16.2M8.8 17L12 8L15.2 17L20 12L15.2 7L12 15L8.8 7L4 12L8.8 17Z"/>
-                </svg>
-                Amber Folio
-            </a>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="menu-toggle" id="menuToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero-section" id="home">
-        <div class="hero-bg"></div>
-        <div class="hero-shapes">
-            <div class="floating-accent accent-1"></div>
-            <div class="floating-accent accent-2"></div>
-            <div class="floating-accent accent-3"></div>
-        </div>
-        <div class="hero-content reveal">
-            <h1 class="hero-title">Capturing Moments</h1>
-            <p class="hero-subtitle">Professional Photography Portfolio</p>
-            <a href="#portfolio" class="cta-button">View My Work</a>
-        </div>
-    </section>
-
-    <!-- Portfolio Section with Coverflow -->
-    <section class="portfolio-section" id="portfolio">
-        <div class="section-header reveal">
-            <h2 class="section-title">Featured Work</h2>
-            <p class="section-subtitle">Explore my latest photography projects across various genres and styles</p>
-        </div>
-
-        <div class="coverflow-wrapper">
-            <div class="coverflow-container" id="coverflowContainer">
-                <!-- Portrait Photography -->
-                <div class="coverflow-item" data-index="0">
-                    <img src="images/templatemo-amber-folio-01.jpg" alt="Portrait Photography" class="portfolio-image">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-category">Portrait</div>
-                        <h3 class="portfolio-title">Human Stories</h3>
-                        <p class="portfolio-description">Capturing authentic emotions and personalities</p>
-                    </div>
-                </div>
-
-                <!-- Landscape Photography -->
-                <div class="coverflow-item" data-index="1">
-                    <img src="images/templatemo-amber-folio-02.jpg" alt="Landscape Photography" class="portfolio-image">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-category">Landscape</div>
-                        <h3 class="portfolio-title">Nature's Canvas</h3>
-                        <p class="portfolio-description">Breathtaking vistas and natural wonders</p>
-                    </div>
-                </div>
-
-                <!-- Street Photography -->
-                <div class="coverflow-item" data-index="2">
-                    <img src="images/templatemo-amber-folio-03.jpg" alt="Street Photography" class="portfolio-image">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-category">Street</div>
-                        <h3 class="portfolio-title">Urban Life</h3>
-                        <p class="portfolio-description">Candid moments in city environments</p>
-                    </div>
-                </div>
-
-                <!-- Architecture Photography -->
-                <div class="coverflow-item" data-index="3">
-                    <img src="images/templatemo-amber-folio-04.jpg" alt="Architecture Photography" class="portfolio-image">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-category">Architecture</div>
-                        <h3 class="portfolio-title">Structural Beauty</h3>
-                        <p class="portfolio-description">Modern lines and timeless designs</p>
-                    </div>
-                </div>
-
-                <!-- Fashion Photography -->
-                <div class="coverflow-item" data-index="4">
-                    <img src="images/templatemo-amber-folio-05.jpg" alt="Fashion Photography" class="portfolio-image">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-category">Fashion</div>
-                        <h3 class="portfolio-title">Style & Elegance</h3>
-                        <p class="portfolio-description">High fashion and editorial shoots</p>
-                    </div>
-                </div>
-
-                <!-- Wildlife Photography -->
-                <div class="coverflow-item" data-index="5">
-                    <img src="images/templatemo-amber-folio-06.jpg" alt="Wildlife Photography" class="portfolio-image">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-category">Wildlife</div>
-                        <h3 class="portfolio-title">Wild Kingdom</h3>
-                        <p class="portfolio-description">Nature's magnificent creatures</p>
-                    </div>
-                </div>
-
-                <!-- Black & White Photography -->
-                <div class="coverflow-item" data-index="6">
-                    <img src="images/templatemo-amber-folio-07.jpg" alt="Black and White Photography" class="portfolio-image">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-category">Monochrome</div>
-                        <h3 class="portfolio-title">Timeless Classics</h3>
-                        <p class="portfolio-description">The art of black and white</p>
-                    </div>
-                </div>
-
-                <!-- Event Photography -->
-                <div class="coverflow-item" data-index="7">
-                    <img src="images/templatemo-amber-folio-08.jpg" alt="Event Photography" class="portfolio-image">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-category">Events</div>
-                        <h3 class="portfolio-title">Special Moments</h3>
-                        <p class="portfolio-description">Weddings and celebrations</p>
-                    </div>
-                </div>
-
-                <!-- Abstract Photography -->
-                <div class="coverflow-item" data-index="8">
-                    <img src="images/templatemo-amber-folio-09.jpg" alt="Abstract Photography" class="portfolio-image">
-                    <div class="portfolio-overlay">
-                        <div class="portfolio-category">Abstract</div>
-                        <h3 class="portfolio-title">Creative Vision</h3>
-                        <p class="portfolio-description">Artistic and experimental works</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Navigation Controls -->
-            <div class="coverflow-controls">
-                <button class="control-btn" id="prevBtn">‹</button>
-                <button class="control-btn" id="playPauseBtn">▶</button>
-                <button class="control-btn" id="nextBtn">›</button>
-            </div>
-
-            <!-- Indicators -->
-            <div class="indicators" id="indicators">
-                <div class="indicator active" data-index="0"></div>
-                <div class="indicator" data-index="1"></div>
-                <div class="indicator" data-index="2"></div>
-                <div class="indicator" data-index="3"></div>
-                <div class="indicator" data-index="4"></div>
-                <div class="indicator" data-index="5"></div>
-                <div class="indicator" data-index="6"></div>
-                <div class="indicator" data-index="7"></div>
-                <div class="indicator" data-index="8"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="about-section" id="about">
-        <div class="about-container reveal">
-            <div class="about-image">
-                <img src="images/templatemo-about-artist.jpg" alt="Photographer">
-            </div>
-            <div class="about-content">
-                <h2>About the Artist</h2>
-                <p>With over a decade of experience in professional photography, I specialize in capturing the extraordinary in everyday moments. My journey began with a simple camera and an insatiable curiosity about the world around me.</p>
-                <p>From the bustling streets of urban landscapes to the serene beauty of nature, I strive to tell stories through my lens. Each photograph is a carefully crafted piece of art, designed to evoke emotion and preserve memories that last a lifetime.</p>
-                <p>My work has been featured in numerous galleries and publications worldwide, but my greatest satisfaction comes from creating images that resonate with people on a personal level.</p>
-                
-                <div class="stats">
-                    <div class="stat-item">
-                        <div class="stat-number">500+</div>
-                        <div class="stat-label">Projects</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">10+</div>
-                        <div class="stat-label">Years</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">50+</div>
-                        <div class="stat-label">Awards</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="services-section" id="services">
-        <div class="services-container">
-            <div class="section-header reveal">
-                <h2 class="section-title">Services Offered</h2>
-                <p class="section-subtitle">Professional photography services tailored to capture your vision</p>
-            </div>
-
-            <div class="services-grid reveal">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 2C10.34 2 9 3.34 9 5C9 6.66 10.34 8 12 8C13.66 8 15 6.66 15 5C15 3.34 13.66 2 12 2ZM12 9C8.69 9 6 11.69 6 15C6 16.66 6.56 18.17 7.5 19.32V22L12 20L16.5 22V19.32C17.44 18.17 18 16.66 18 15C18 11.69 15.31 9 12 9Z"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">Portrait Sessions</h3>
-                    <p class="service-description">Professional headshots, personal branding, and lifestyle portraits. Each session includes consultation, styling guidance, and expert retouching.</p>
-                    <div class="service-price">Starting at $450</div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 6.5C12 5.67 11.33 5 10.5 5S9 5.67 9 6.5 9.67 8 10.5 8 12 7.33 12 6.5M13.5 5C12.67 5 12 5.67 12 6.5S12.67 8 13.5 8 15 7.33 15 6.5 14.33 5 13.5 5M12 21.35L5.35 14.7C3.58 12.93 2.61 10.54 2.61 8.04C2.61 3.74 6.05 0.25 10.36 0.21C14.72 0.17 18.29 3.69 18.29 8C18.29 10.53 17.34 12.88 15.58 14.65L12 21.35Z"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">Wedding Photography</h3>
-                    <p class="service-description">Complete wedding day coverage from preparation to reception. Includes engagement session, two photographers, and premium album design.</p>
-                    <div class="service-price">Starting at $2,800</div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M19 3H14.82C14.4 1.84 13.3 1 12 1S9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM12 3C12.55 3 13 3.45 13 4S12.55 5 12 5 11 4.55 11 4 11.45 3 12 3ZM12 18L8 14H11V9H13V14H16L12 18Z"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">Commercial Work</h3>
-                    <p class="service-description">Product photography, corporate events, architectural shoots, and marketing campaigns. High-resolution images with commercial licensing.</p>
-                    <div class="service-price">Custom Pricing</div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M20.5 11H19V7C19 5.9 18.1 5 17 5H13V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4C2.9 5 2 5.9 2 7V10.8H3.5C4.99 10.8 6.2 12.01 6.2 13.5S4.99 16.2 3.5 16.2H2V20C2 21.1 2.9 22 4 22H7.8V20.5C7.8 19.01 9.01 17.8 10.5 17.8S13.2 19.01 13.2 20.5V22H17C18.1 22 19 21.1 19 20V16H20.5C21.88 16 23 14.88 23 13.5S21.88 11 20.5 11Z"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">Fine Art Prints</h3>
-                    <p class="service-description">Museum-quality giclée prints on archival paper. Limited editions with certificates of authenticity. Custom framing available.</p>
-                    <div class="service-price">Starting at $180</div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 2L2 7V9C2 14.55 5.84 19.74 11 21C16.16 19.74 20 14.55 20 9V7L12 2ZM12 11.5L9 8.5L10.41 7.09L12 8.67L15.59 5.09L17 6.5L12 11.5Z"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">Photo Editing</h3>
-                    <p class="service-description">Professional retouching, color grading, and composite creation. Fast turnaround with unlimited revisions until perfect.</p>
-                    <div class="service-price">$50 per hour</div>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22 22 17.52 22 12 17.52 2 12 2ZM11 17L6 12L7.41 10.59L11 14.17L16.59 8.59L18 10L11 17Z"/>
-                        </svg>
-                    </div>
-                    <h3 class="service-title">Photography Workshops</h3>
-                    <p class="service-description">One-on-one mentoring sessions, group workshops, and online masterclasses. Learn composition, lighting, and post-processing techniques.</p>
-                    <div class="service-price">Starting at $200</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact-section" id="contact">
-        <div class="contact-container">
-            <div class="section-header reveal">
-                <h2 class="section-title">Get In Touch</h2>
-                <p class="section-subtitle">Let's create something beautiful together</p>
-            </div>
-
-            <div class="contact-info reveal">
-                <a href="mailto:hello@capture.com" class="contact-item">
-                    <div class="contact-icon">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/>
-                        </svg>
-                    </div>
-                    <div class="contact-label">Email</div>
-                    <div class="contact-value">hello@capture.com</div>
-                </a>
-
-                <a href="tel:+1234567890" class="contact-item">
-                    <div class="contact-icon">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M6.62 10.79C8.06 13.62 10.38 15.94 13.21 17.38L15.41 15.18C15.69 14.9 16.08 14.82 16.43 14.93C17.55 15.3 18.75 15.5 20 15.5C20.55 15.5 21 15.95 21 16.5V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z"/>
-                        </svg>
-                    </div>
-                    <div class="contact-label">Phone</div>
-                    <div class="contact-value">+1 (234) 567-890</div>
-                </a>
-
-                <a href="https://maps.google.com/?q=New+York+USA" target="_blank" rel="noopener" class="contact-item">
-                    <div class="contact-icon">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9S10.62 6.5 12 6.5S14.5 7.62 14.5 9S13.38 11.5 12 11.5Z"/>
-                        </svg>
-                    </div>
-                    <div class="contact-label">Studio</div>
-                    <div class="contact-value">New York, USA</div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="social-links">
-                <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2C22 19.4 19.4 22 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2M7.6 4C5.61 4 4 5.61 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4C18.39 20 20 18.39 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5C17.94 5.5 18.5 6.06 18.5 6.75S17.94 8 17.25 8S16 7.44 16 6.75S16.56 5.5 17.25 5.5M12 7C14.76 7 17 9.24 17 12S14.76 17 12 17S7 14.76 7 12S9.24 7 12 7M12 9C10.34 9 9 10.34 9 12S10.34 15 12 15S15 13.66 15 12S13.66 9 12 9Z"/>
-                    </svg>
-                </a>
-                <a href="https://facebook.com/templatemo" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96C18.34 21.21 22 17.06 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/>
-                    </svg>
-                </a>
-                <a href="https://x.com/minthu" target="_blank" rel="noopener" class="social-link" aria-label="Twitter">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M22.46 6C21.69 6.35 20.86 6.58 20 6.69C20.88 6.16 21.56 5.32 21.88 4.31C21.05 4.81 20.13 5.16 19.16 5.36C18.37 4.5 17.26 4 16 4C13.65 4 11.73 5.92 11.73 8.29C11.73 8.63 11.77 8.96 11.84 9.27C8.28 9.09 5.11 7.38 3 4.79C2.63 5.42 2.42 6.16 2.42 6.94C2.42 8.43 3.17 9.75 4.33 10.5C3.62 10.5 2.96 10.3 2.38 10V10.03C2.38 12.11 3.86 13.85 5.82 14.24C5.46 14.34 5.08 14.39 4.69 14.39C4.42 14.39 4.15 14.36 3.89 14.31C4.43 16 6 17.26 7.89 17.29C6.43 18.45 4.58 19.13 2.56 19.13C2.22 19.13 1.88 19.11 1.54 19.07C3.44 20.29 5.74 21 8.23 21C16 21 20.33 14.46 20.33 8.79C20.33 8.6 20.33 8.42 20.32 8.23C21.16 7.63 21.88 6.87 22.46 6Z"/>
-                    </svg>
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M19 3C19.55 3 20.05 3.21 20.41 3.59C20.79 3.95 21 4.45 21 5V19C21 19.55 20.79 20.05 20.41 20.41C20.05 20.79 19.55 21 19 21H5C4.45 21 3.95 20.79 3.59 20.41C3.21 20.05 3 19.55 3 19V5C3 4.45 3.21 3.95 3.59 3.59C3.95 3.21 4.45 3 5 3H19M18.5 18.5V13.2C18.5 11.87 17.45 10.82 16.12 10.82C15.21 10.82 14.46 11.37 14.17 12.15V11H11.5V18.5H14.17V13.57C14.17 12.82 14.79 12.2 15.54 12.2C16.29 12.2 16.91 12.82 16.91 13.57V18.5H18.5M6.88 9.57C7.63 9.57 8.25 8.96 8.25 8.21C8.25 7.46 7.63 6.84 6.88 6.84C6.13 6.84 5.5 7.46 5.5 8.21C5.5 8.96 6.13 9.57 6.88 9.57M8.21 18.5V11H5.5V18.5H8.21Z"/>
-                    </svg>
-                </a>
-            </div>
-            <p class="footer-text">
-                © 2026 Amber Folio Photography. All rights reserved.<br>
-                Design: <a href="https://templatemo.com" target="_blank" rel="noopener">TemplateMo</a>
-            </p>
-        </div>
-    </footer>
-    <script src="templatemo-amber-script.js"></script>
 </body>
 </html>
